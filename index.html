@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="The Artisan Sanctuary — Your Scent. Your Sanctuary.">
+  <title>The Artisan Sanctuary | Your Scent. Your Sanctuary.</title>
+
+  <link rel="icon" type="image/png" href="images/artisan-logo.png">
+  <link rel="shortcut icon" type="image/png" href="images/artisan-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a href="#" class="brand" id="home-link">
+    <img src="images/artisan-logo.png" alt="The Artisan Sanctuary">
+    <span class="brand-copy">
+      <strong>The Artisan Sanctuary</strong>
+      <small>Your Scent. Your Sanctuary.</small>
+    </span>
+  </a>
+
+  <div class="header-actions">
+    <button class="icon-button" id="search-toggle" aria-label="Search">
+      <img src="images/search-icon.png" alt="">
+    </button>
+
+    <button class="icon-button basket-button" id="basket-toggle" aria-label="Basket">
+      <img src="images/basket-icon.png" alt="">
+      <span id="basket-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="shop-screen">
+
+  <section class="shop-intro">
+    <p class="eyebrow">BOTSWANA'S FINEST FRAGRANCE BRAND</p>
+    <h1>Find Your Scent.</h1>
+    <p>Beautifully blended fragrances for your home, car and everyday spaces.</p>
+
+    <p class="made-in-botswana">
+      <img src="images/botswana-flag.png" alt="Botswana flag">
+      Proudly blended in Botswana
+    </p>
+  </section>
+
+  <section class="shop-content">
+
+    <div class="section-heading">
+      <p class="eyebrow">OUR COLLECTION</p>
+      <h2>Shop fragrances</h2>
+    </div>
+
+    <div class="search-area" id="search-area" hidden>
+      <input id="search-input" type="search" placeholder="Search fragrances...">
+    </div>
+
+    <div class="category-list" id="category-list">
+      <button class="category-button active" data-category="All">All</button>
+      <button class="category-button" data-category="Reed Diffusers">Reed diffusers</button>
+      <button class="category-button" data-category="Car Diffusers">Car diffusers</button>
+      <button class="category-button" data-category="Refills">Refills</button>
+      <button class="category-button" data-category="Gift Sets">Gift sets</button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+    <p class="empty-message" id="empty-products" hidden>No products found.</p>
+
+  </section>
+</main>
+
+<!-- BASKET BACKGROUND -->
+<div class="overlay" id="basket-overlay" hidden></div>
+
+<!-- BASKET PANEL -->
+<aside class="basket-panel" id="basket-panel" aria-hidden="true">
+
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">YOUR SELECTION</p>
+      <h2>Your basket</h2>
+    </div>
+    <button class="close-button" id="close-basket">×</button>
+  </div>
+
+  <div class="basket-items" id="basket-items"></div>
+
+  <div class="basket-bottom">
+    <div class="subtotal-line">
+      <span>Products subtotal</span>
+      <strong id="basket-subtotal">P0.00</strong>
+    </div>
+
+    <button class="primary-button" id="checkout-button">Proceed to checkout</button>
+    <button class="text-button" id="continue-shopping">Continue shopping</button>
+  </div>
+
+</aside>
+
+<!-- CHECKOUT -->
+<main class="checkout-screen" id="checkout-section" hidden>
+
+  <div class="checkout-heading">
+    <button class="back-button" id="back-to-basket">← Back to basket</button>
+    <p class="eyebrow">ALMOST YOURS</p>
+    <h1>Checkout</h1>
+    <p>Enter your details and select your preferred fulfilment method.</p>
+  </div>
+
+  <form id="checkout-form">
+
+    <section class="form-card">
+      <h2>Your details</h2>
+
+      <label for="customer-name">Full name *</label>
+      <input id="customer-name" required>
+
+      <label for="customer-phone">Phone number *</label>
+      <input id="customer-phone" type="tel" required>
+
+      <label for="customer-email">Email address</label>
+      <input id="customer-email" type="email">
+    </section>
+
+    <section class="form-card">
+      <h2>Delivery or collection</h2>
+
+      <label for="fulfilment">Choose fulfilment method *</label>
+      <select id="fulfilment" required>
+        <option value="">Select an option</option>
+        <option value="local">Serowe district delivery — P20</option>
+        <option value="nationwide">Nationwide — Sprint Couriers</option>
+        <option value="collection">Collection — Serowe Main Mall</option>
+      </select>
+
+      <div id="local-delivery-fields" hidden>
+        <label for="local-ward">Ward *</label>
+        <input id="local-ward">
+
+        <label for="local-plot">Plot number *</label>
+        <input id="local-plot">
+      </div>
+
+      <div id="nationwide-fields" hidden>
+        <label for="town">Town or village *</label>
+        <select id="town">
+          <option value="">Choose town or village</option>
+          <option>Gaborone</option>
+          <option>Francistown</option>
+          <option>Palapye</option>
+          <option>Serowe</option>
+          <option>Mahalapye</option>
+          <option>Maun</option>
+          <option>Kasane</option>
+          <option>Mochudi</option>
+          <option>Lobatse</option>
+          <option>Kanye</option>
+          <option>Jwaneng</option>
+          <option>Orapa</option>
+          <option>Letlhakane</option>
+          <option>Tonota</option>
+          <option>Other</option>
+        </select>
+
+        <label for="other-town">If other, specify</label>
+        <input id="other-town">
+
+        <label for="national-ward">Ward or area *</label>
+        <input id="national-ward">
+
+        <label for="national-address">Plot number or physical address *</label>
+        <input id="national-address">
+      </div>
+
+      <div id="collection-fields" hidden>
+        <p class="information-note">Collection point: Serowe Main Mall.</p>
+      </div>
+
+      <label for="directions">Landmark or directions (optional)</label>
+      <textarea id="directions" rows="3"></textarea>
+    </section>
+
+    <section class="form-card">
+      <h2>Order summary</h2>
+
+      <div id="checkout-items"></div>
+
+      <div class="summary-line">
+        <span>Products subtotal</span>
+        <strong id="checkout-subtotal">P0.00</strong>
+      </div>
+
+      <div class="summary-line">
+        <span>Delivery</span>
+        <strong id="checkout-delivery">P0.00</strong>
+      </div>
+
+      <p class="courier-note" id="courier-note" hidden>
+        Sprint Couriers charges are quoted separately. Payment for the products and courier is required before dispatch.
+      </p>
+
+      <div class="summary-line total-line">
+        <span>Total</span>
+        <strong id="checkout-total">P0.00</strong>
+      </div>
+    </section>
+
+    <p class="checkout-disclaimer">
+      By confirming and submitting this order, you acknowledge that your order is final and that The Artisan Sanctuary will contact you regarding fulfilment.
+    </p>
+
+    <button class="primary-button submit-order" type="submit">
+      Confirm &amp; Submit Order
+    </button>
+
+  </form>
+</main>
+
+<!-- CONTACT -->
+<main class="contact-screen" id="contact-panel" hidden>
+
+  <div class="contact-heading">
+    <p class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
+    <h1>Get in touch</h1>
+    <p>Questions about our fragrances or placing an order? Contact us.</p>
+  </div>
+
+  <div class="contact-card">
+
+    <a href="https://wa.me/26775241831" target="_blank" rel="noopener">
+      <img src="images/contact-icon.png" alt="">
+      <span>
+        <strong>WhatsApp</strong>
+        <small>+267 75241831</small>
+      </span>
+    </a>
+
+    <a href="mailto:artisansanctuarybw@gmail.com">
+      <span class="contact-symbol">✉</span>
+      <span>
+        <strong>Email</strong>
+        <small>artisansanctuarybw@gmail.com</small>
+      </span>
+    </a>
+
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+      <span class="contact-symbol">f</span>
+      <span>
+        <strong>Facebook</strong>
+        <small>The Artisan Sanctuary</small>
+      </span>
+    </a>
+
+    <div class="contact-location">
+      <span class="contact-symbol">⌖</span>
+      <span>
+        <strong>Location</strong>
+        <small>Serowe, Botswana</small>
+      </span>
+    </div>
+
+  </div>
+
+  <p class="made-in-botswana">
+    <img src="images/botswana-flag.png" alt="Botswana flag">
+    Proudly blended in Botswana
+  </p>
+
+</main>
+
+<footer class="site-footer">
+  <img class="footer-logo" src="images/artisan-logo.png" alt="The Artisan Sanctuary">
+  <p class="footer-tagline">Your Scent. Your Sanctuary.</p>
+  <p>
+    <img class="footer-flag" src="images/botswana-flag.png" alt="">
+    Proudly blended in Botswana
+  </p>
+  <small>© <span id="year"></span> The Artisan Sanctuary</small>
+</footer>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+  <button class="nav-button active" id="nav-shop">
+    <img src="images/shop-icon.png" alt="">
+    <span>Shop</span>
+  </button>
+
+  <button class="nav-button" id="nav-basket">
+    <img src="images/basket-icon.png" alt="">
+    <span>Basket</span>
+  </button>
+
+  <button class="nav-button" id="nav-contact">
+    <img src="images/contact-icon.png" alt="">
+    <span>Contact</span>
+  </button>
+
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
